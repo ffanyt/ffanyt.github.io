@@ -5,6 +5,7 @@ selected:       true
 pub:            "preprint"
 pub_last:       ' <span class="badge badge-pill badge-publication badge-secondary">Preprint</span>'
 pub_date:       "2026"
+venue:          "Preprint"
 cover:          /assets/images/covers/coeditorpp.webp
 semantic_scholar_id: aa9db74601d2eaf090128f059c6a59554a2c2111
 abstract: >-

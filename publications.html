@@ -3,31 +3,49 @@ layout: default
 title : Publications
 navbar_title: Publications
 body_attr: >-
-  data-spy="scroll" data-target="#navbar-year" data-offset="100"
+  data-spy="scroll" data-target="#navbar-year" data-offset="120"
 ---
 
 {% assign pubs_by_year = site.publications | sort: "pub_date" | reverse | group_by: "pub_date" %}
+{% assign profile = site.data.profile %}
+
+<header class="page-header">
+    <h1 class="page-title">Publications</h1>
+    <p class="page-lead">
+        <span>{{ site.publications | size }} papers</span>
+        <span>* equal contribution</span>
+        <span><sup>#</sup> corresponding author</span>
+        {% if profile.gscholar %}
+        {%- if profile.gscholar contains 'scholar.google' -%}
+        {%- assign gscholar_url = profile.gscholar -%}
+        {%- else -%}
+        {%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: profile.gscholar -%}
+        {%- endif -%}
+        <a target="_blank" rel="noopener" href="{{ gscholar_url }}">Google Scholar</a>
+        {% endif %}
+    </p>
+</header>
 
 <div class="row">
     <div class="col-12 col-lg-10">
         {% for year in pubs_by_year %}
-        {% assign num_papers = year.items | size %}
-        <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
-            {% assign year_items = year.items | sort: "date" | reverse %}
-            {% for item in year_items %}
-                {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last first=forloop.first last=forloop.last %}
-            {% endfor %}
-        </div>
+        <section class="pub-year" id="year-{{ year.name }}">
+            <h2 class="pub-year-title">{{ year.name }} <span class="pub-year-count">{{ year.items | size }} {% if year.items.size == 1 %}paper{% else %}papers{% endif %}</span></h2>
+            <div class="pub-list">
+                {% assign year_items = year.items | sort: "date" | reverse %}
+                {% for item in year_items %}
+                    {% include widgets/publication_item.html item=item %}
+                {% endfor %}
+            </div>
+        </section>
         {% endfor %}
     </div>
 
-    <div class="col-2 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
+    <div class="col-lg-2 d-none d-lg-block">
+        <nav id="navbar-year" class="nav flex-column year-nav sticky-top" aria-label="Jump to year">
             {% for year in pubs_by_year %}
-            <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
+            <a class="nav-link" href="#year-{{ year.name }}">{{ year.name }}</a>
             {% endfor %}
-        </div>
+        </nav>
     </div>
-
 </div>

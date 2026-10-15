@@ -1,0 +1,15 @@
+{% assign profile = site.data.profile %}
+{% if profile.awards %}
+<section class="section" id="awards">
+    <h2 class="section-title">Honors &amp; Awards</h2>
+    <ul class="awards">
+        {% for item in profile.awards %}
+        <li>
+            <i class="fas fa-award"></i>
+            <span>{{ item.name }}</span>
+            <span class="award-date">{{ item.date }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}

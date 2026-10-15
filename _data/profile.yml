@@ -1,6 +1,7 @@
 primary_name: "Yutao Fan"
 secondary_name: ""
 navbar_name: "Yutao Fan"
+headline: "Ph.D. Student in Computer Science"
 
 positions:
 - name: Harbin Institute of Technology
@@ -60,18 +61,18 @@ education:
   date: Sep. 2021 - Jul. 2025
 
 experience:
-- name: Shanghai AI Laboratory
-  logo: /assets/images/badges/shanghailab.png
-  position: Research Intern
-  date: Oct. 2024 - Feb. 2026
-- name: Xinzhi
-  logo: /assets/images/badges/xinzhi-icon.svg
-  position: Research Intern
-  date: Feb. 2026 - Sep. 2026
 - name: Xiaomi Robotics
   logo: /assets/images/badges/xiaomi.svg
   position: Research Intern · Top Talent Program
   date: Oct. 2026 - Present
+- name: Xinzhi
+  logo: /assets/images/badges/xinzhi-icon.svg
+  position: Research Intern
+  date: Feb. 2026 - Sep. 2026
+- name: Shanghai AI Laboratory
+  logo: /assets/images/badges/shanghailab.png
+  position: Research Intern
+  date: Oct. 2024 - Feb. 2026
 
 awards:
 - name: Outstanding Student of Harbin Institute of Technology

@@ -5,6 +5,7 @@ selected:       false
 pub:            "Annual Meeting of the Association for Computational Linguistics (ACL)"
 pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Oral</span>'
 pub_date:       "2026"
+venue:          "ACL 2026 Oral"
 cover:          /assets/images/covers/scalingrl.webp
 semantic_scholar_id: bb869a9f5829d73a6909643440495abacc7f2cde
 abstract: >-

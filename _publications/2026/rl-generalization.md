@@ -5,6 +5,7 @@ selected:       true
 pub:            "International Conference on Machine Learning (ICML)"
 pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Regular</span>'
 pub_date:       "2026"
+venue:          "ICML 2026"
 cover:          /assets/images/covers/rl-generalization.webp
 semantic_scholar_id: 7c5adf0dd958386103e169a2cb3dd185b8419b29
 abstract: >-
