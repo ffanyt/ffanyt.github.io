@@ -1,7 +1,7 @@
 ---
 title:          "Does Reinforcement Fine-Tuning Improve Generalization of LLM Agents? An Empirical Study"
 date:           2026-3-12 00:01:00 +0800
-selected:       true
+selected:       false
 pub:            "International Conference on Machine Learning (ICML)"
 pub_last:       ' <span class="badge badge-pill badge-publication badge-success">Regular</span>'
 pub_date:       "2026"

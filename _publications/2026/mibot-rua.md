@@ -20,5 +20,5 @@ authors:
 links:
   Code: https://github.com/ffanyt/Mibot-RUA-Preview
   Leaderboard: https://robodojo-benchmark.com/LeaderBoard
-  X: https://x.com/XiaomiTech_/status/2126285325362471011
+  Post: https://x.com/XiaomiTech_/status/2126285325362471011
 ---

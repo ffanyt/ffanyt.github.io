@@ -15,9 +15,10 @@
 # in the templates via {{ site.myvariable }}.
 title: Yutao Fan
 description: >-
-  Yutao Fan is a Ph.D. student at Harbin Institute of Technology, working on
-  LLM agents, multimodal reasoning, embodied manipulation, and reinforcement
-  learning.
+  Yutao Fan is a Ph.D. student at Harbin Institute of Technology and a research
+  intern at Xiaomi Robotics, working on embodied agents, LLM agents, and
+  multimodal reasoning. Recent work: Xiaomi Mibot-RUA, #1 in the Agent Track of
+  the RoboDojo Leaderboard.
 url: "https://ffanyt.github.io"
 author: Yutao Fan
 baseurl: "" # the subpath of your site, e.g. /blog

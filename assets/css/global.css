@@ -653,6 +653,40 @@ strong, b {
     box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
+.news-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-right: 0.35rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    vertical-align: 1px;
+    white-space: nowrap;
+}
+
+.news-tag i {
+    font-size: 0.85em;
+}
+
+.news-tag-paper {
+    background: var(--green-soft);
+    color: var(--green);
+}
+
+.news-tag-release {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.news-tag-career {
+    background: var(--gold-soft);
+    color: var(--gold);
+}
+
 /* ---- Experience timeline ---- */
 
 .timeline {

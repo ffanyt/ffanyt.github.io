@@ -2,7 +2,6 @@
 title:          "$N_0$-Foundation: Towards the Age of Tactile Intelligence"
 date:           2026-7-26 00:03:00 +0800
 selected:       true
-pub_post:       'arXiv coming soon.'
 pub_last:       ' <span class="badge badge-pill badge-publication badge-warning">Tech Report</span> <span class="badge badge-pill badge-publication badge-core"><i class="fas fa-star"></i> Core Contributor</span>'
 pub_date:       "2026"
 venue:          "Tech Report"
@@ -14,7 +13,7 @@ authors:
   - NeoteAI Team
   - Fudan TEAI Team
 links:
-  Report: https://research.neoteai.com/assets/n0-foundation-report.pdf
+  Report: https://arxiv.org/abs/2608.29601
   Dataset: https://huggingface.co/datasets/NeoteAIEmbodied/OpenNeoData
   Code: https://github.com/neoteai/N0-Foundation
   Website: https://research.neoteai.com/n0-foundation/

@@ -5,7 +5,17 @@
         {% for item in news_items limit: include.limit %}
         <li class="news-item">
             <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %Y" }}</time>
-            <div class="news-text">{{ item.title }}</div>
+            {%- case item.kind -%}
+                {%- when 'paper' -%}{%- assign news_label = 'Paper' -%}{%- assign news_icon = 'fas fa-file-lines' -%}
+                {%- when 'release' -%}{%- assign news_label = 'Release' -%}{%- assign news_icon = 'fas fa-rocket' -%}
+                {%- when 'career' -%}{%- assign news_label = 'Career' -%}{%- assign news_icon = 'fas fa-briefcase' -%}
+                {%- else -%}{%- assign news_label = nil -%}{%- assign news_icon = nil -%}
+            {%- endcase -%}
+            {%- if item.icon -%}{%- assign news_icon = item.icon -%}{%- endif %}
+            <div class="news-text">
+                {%- if news_label -%}<span class="news-tag news-tag-{{ item.kind }}"><i class="{{ news_icon }}" aria-hidden="true"></i>{{ news_label }}</span> {% endif -%}
+                {{ item.title }}
+            </div>
         </li>
         {% endfor %}
     </ul>

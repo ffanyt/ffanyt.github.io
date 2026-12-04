@@ -1,7 +1,7 @@
 ---
 title:          "CoEditor++: Instruction-based Visual Editing via Cognitive Reasoning"
 date:           2026-1-31 00:01:00 +0800
-selected:       true
+selected:       false
 pub:            "preprint"
 pub_last:       ' <span class="badge badge-pill badge-publication badge-secondary">Preprint</span>'
 pub_date:       "2026"
