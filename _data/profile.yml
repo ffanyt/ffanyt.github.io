@@ -29,6 +29,7 @@ short_bio: >-
   </p>
 
 profile_highlights:
+- "Released Xiaomi Mibot-RUA, a self-improving embodied coding agent ranking #1 in the Agent Track of the RoboDojo Leaderboard."
 - "Publications at NeurIPS 2025, ICLR 2025, ICML 2026, ACL 2026 (Oral), and TMLR."
 - "Research spans LLM agents, reinforcement learning, multimodal reasoning, and embodied foundation models."
 - "Building large-scale datasets and benchmarks for multimodal and scientific reasoning."
