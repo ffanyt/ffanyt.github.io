@@ -1,0 +1,324 @@
+/* =========================================================================
+   Liquid-glass skin
+   Loaded only on pages whose front matter sets `glass: true`, and scoped to
+   <body data-skin="glass">, so the default theme is untouched.
+   ========================================================================= */
+
+body[data-skin="glass"] {
+    --radius: 22px;
+    --radius-sm: 14px;
+
+    /* Panel materials */
+    --glass-bg: rgba(255, 255, 255, 0.40);
+    --glass-bg-strong: rgba(255, 255, 255, 0.58);
+    --glass-bg-inner: rgba(255, 255, 255, 0.30);
+    --glass-border: rgba(255, 255, 255, 0.70);
+    --glass-border-inner: rgba(255, 255, 255, 0.55);
+    --glass-sheen: rgba(255, 255, 255, 0.85);
+    --glass-sheen-soft: rgba(255, 255, 255, 0.55);
+    --glass-pill: rgba(255, 255, 255, 0.42);
+    --glass-pill-hover: rgba(255, 255, 255, 0.78);
+    --glass-blur: blur(24px) saturate(185%);
+    --glass-blur-nav: blur(28px) saturate(195%);
+    --glass-shadow:
+        0 1px 2px rgba(16, 24, 40, 0.05),
+        0 16px 40px -12px rgba(16, 24, 40, 0.18),
+        inset 0 1px 0 var(--glass-sheen),
+        inset 0 -1px 0 var(--glass-sheen-soft);
+    --glass-shadow-hover:
+        0 2px 4px rgba(16, 24, 40, 0.06),
+        0 22px 50px -14px rgba(16, 24, 40, 0.24),
+        inset 0 1px 0 var(--glass-sheen),
+        inset 0 -1px 0 var(--glass-sheen-soft);
+
+    /* The colour field the glass picks up */
+    --field-1: rgba(72, 125, 255, 0.62);
+    --field-2: rgba(152, 108, 255, 0.52);
+    --field-3: rgba(40, 206, 194, 0.46);
+    --field-4: rgba(255, 149, 100, 0.38);
+
+    --line: rgba(16, 24, 40, 0.10);
+    --line-strong: rgba(16, 24, 40, 0.18);
+    --surface: var(--glass-bg);
+    --surface-2: var(--glass-bg-inner);
+    --cover-bg: rgba(255, 255, 255, 0.80);
+
+    background: #f2f4f9;
+}
+
+/* ---- The colour field behind every pane ------------------------------- */
+
+body[data-skin="glass"]::before {
+    content: "";
+    position: fixed;
+    inset: -14%;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(60vmin 52vmin at 22% 18%, var(--field-1), transparent 66%),
+        radial-gradient(54vmin 48vmin at 80% 10%, var(--field-2), transparent 64%),
+        radial-gradient(64vmin 56vmin at 70% 72%, var(--field-3), transparent 66%),
+        radial-gradient(50vmin 46vmin at 12% 82%, var(--field-4), transparent 66%);
+    filter: blur(50px);
+    animation: glass-drift 48s ease-in-out infinite alternate;
+}
+
+@keyframes glass-drift {
+    from { transform: translate3d(-2%, -1.5%, 0) scale(1); }
+    to   { transform: translate3d(2.5%, 2%, 0) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-skin="glass"]::before { animation: none; }
+}
+
+/* ---- Navigation and footer -------------------------------------------- */
+
+body[data-skin="glass"] .site-nav {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur-nav);
+    backdrop-filter: var(--glass-blur-nav);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow:
+        inset 0 1px 0 var(--glass-sheen),
+        0 10px 30px -14px rgba(16, 24, 40, 0.22);
+}
+
+body[data-skin="glass"] .footer {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: inset 0 1px 0 var(--glass-sheen);
+}
+
+/* ---- Panes ------------------------------------------------------------- */
+
+body[data-skin="glass"] .section,
+body[data-skin="glass"] .profile {
+    padding: 1.75rem 1.85rem;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+}
+
+body[data-skin="glass"] .section {
+    margin-bottom: 1.35rem;
+}
+
+body[data-skin="glass"] .home-main > .section:first-child {
+    padding-top: 1.75rem;
+}
+
+body[data-skin="glass"] .home-main > .section:last-child {
+    margin-bottom: 0;
+}
+
+body[data-skin="glass"] .profile {
+    top: 84px;
+    padding-top: 1.6rem;
+}
+
+body[data-skin="glass"] .home-layout {
+    padding-top: 1.75rem;
+}
+
+/* ---- Inner surfaces ---------------------------------------------------- */
+
+body[data-skin="glass"] .research-item {
+    border: 1px solid var(--glass-border-inner);
+    border-radius: var(--radius-sm);
+    background: var(--glass-bg-inner);
+    box-shadow: inset 0 1px 0 var(--glass-sheen-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+body[data-skin="glass"] .research-item:hover {
+    transform: translateY(-2px);
+    background: var(--glass-bg-strong);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+body[data-skin="glass"] .research-icon {
+    background: var(--glass-pill);
+    box-shadow: inset 0 0 0 1px var(--glass-border-inner);
+}
+
+body[data-skin="glass"] .pub-media {
+    border-color: var(--glass-border-inner);
+    background: var(--cover-bg);
+    box-shadow: inset 0 1px 0 var(--glass-sheen-soft);
+}
+
+body[data-skin="glass"] .profile-photo-wrap {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---- Pills, badges and buttons ---------------------------------------- */
+
+body[data-skin="glass"] .pub-link,
+body[data-skin="glass"] .profile-links a,
+body[data-skin="glass"] .badge-publication,
+body[data-skin="glass"] .news-tag {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+body[data-skin="glass"] .pub-link,
+body[data-skin="glass"] .profile-links a {
+    border-color: var(--glass-border-inner);
+    background: var(--glass-pill);
+    box-shadow: inset 0 1px 0 var(--glass-sheen-soft);
+}
+
+body[data-skin="glass"] .pub-link:hover,
+body[data-skin="glass"] .profile-links a:hover {
+    background: var(--glass-pill-hover);
+}
+
+body[data-skin="glass"] .btn-primary {
+    border: 1px solid rgba(255, 255, 255, 0.40);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 8px 20px -8px rgba(31, 91, 216, 0.55);
+}
+
+/* ---- Separators inside panes ------------------------------------------ */
+
+body[data-skin="glass"] .pub,
+body[data-skin="glass"] .awards li {
+    border-color: var(--line);
+}
+
+/* ---- Fallback where backdrop-filter is unavailable --------------------- */
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    body[data-skin="glass"] {
+        --glass-bg: rgba(255, 255, 255, 0.86);
+        --glass-bg-strong: rgba(255, 255, 255, 0.94);
+        --glass-bg-inner: rgba(255, 255, 255, 0.70);
+    }
+}
+
+/* ---- Narrow screens ---------------------------------------------------- */
+
+@media (max-width: 991.98px) {
+    body[data-skin="glass"] .profile {
+        margin-bottom: 1.35rem;
+        padding-right: 1.85rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    body[data-skin="glass"] .section,
+    body[data-skin="glass"] .profile,
+    body[data-skin="glass"] .footer {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+    }
+}
+
+/* ---- Dark theme -------------------------------------------------------- */
+
+:root[data-theme="dark"] body[data-skin="glass"] {
+    --glass-bg: rgba(20, 25, 34, 0.42);
+    --glass-bg-strong: rgba(20, 25, 34, 0.62);
+    --glass-bg-inner: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-border-inner: rgba(255, 255, 255, 0.09);
+    --glass-sheen: rgba(255, 255, 255, 0.16);
+    --glass-sheen-soft: rgba(255, 255, 255, 0.05);
+    --glass-pill: rgba(255, 255, 255, 0.06);
+    --glass-pill-hover: rgba(255, 255, 255, 0.13);
+    --glass-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.30),
+        0 18px 44px -14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 var(--glass-sheen),
+        inset 0 -1px 0 var(--glass-sheen-soft);
+    --glass-shadow-hover:
+        0 2px 4px rgba(0, 0, 0, 0.35),
+        0 24px 54px -16px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 var(--glass-sheen),
+        inset 0 -1px 0 var(--glass-sheen-soft);
+
+    --field-1: rgba(64, 106, 224, 0.55);
+    --field-2: rgba(122, 86, 224, 0.46);
+    --field-3: rgba(28, 150, 150, 0.40);
+    --field-4: rgba(196, 104, 70, 0.30);
+
+    --line: rgba(255, 255, 255, 0.10);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --cover-bg: rgba(233, 236, 241, 0.92);
+
+    background: #080b11;
+}
+
+:root[data-theme="dark"] body[data-skin="glass"] .site-nav {
+    box-shadow:
+        inset 0 1px 0 var(--glass-sheen),
+        0 10px 30px -14px rgba(0, 0, 0, 0.60);
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    :root[data-theme="dark"] body[data-skin="glass"] {
+        --glass-bg: rgba(16, 20, 28, 0.92);
+        --glass-bg-strong: rgba(16, 20, 28, 0.97);
+        --glass-bg-inner: rgba(255, 255, 255, 0.07);
+    }
+}
+
+/* ...and the same when the OS asks for dark and no choice is stored. */
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body[data-skin="glass"] {
+        --glass-bg: rgba(20, 25, 34, 0.42);
+        --glass-bg-strong: rgba(20, 25, 34, 0.62);
+        --glass-bg-inner: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.14);
+        --glass-border-inner: rgba(255, 255, 255, 0.09);
+        --glass-sheen: rgba(255, 255, 255, 0.16);
+        --glass-sheen-soft: rgba(255, 255, 255, 0.05);
+        --glass-pill: rgba(255, 255, 255, 0.06);
+        --glass-pill-hover: rgba(255, 255, 255, 0.13);
+        --glass-shadow:
+            0 1px 2px rgba(0, 0, 0, 0.30),
+            0 18px 44px -14px rgba(0, 0, 0, 0.55),
+            inset 0 1px 0 var(--glass-sheen),
+            inset 0 -1px 0 var(--glass-sheen-soft);
+        --glass-shadow-hover:
+            0 2px 4px rgba(0, 0, 0, 0.35),
+            0 24px 54px -16px rgba(0, 0, 0, 0.65),
+            inset 0 1px 0 var(--glass-sheen),
+            inset 0 -1px 0 var(--glass-sheen-soft);
+
+        --field-1: rgba(64, 106, 224, 0.55);
+        --field-2: rgba(122, 86, 224, 0.46);
+        --field-3: rgba(28, 150, 150, 0.40);
+        --field-4: rgba(196, 104, 70, 0.30);
+
+        --line: rgba(255, 255, 255, 0.10);
+        --line-strong: rgba(255, 255, 255, 0.18);
+        --cover-bg: rgba(233, 236, 241, 0.92);
+
+        background: #080b11;
+    }
+
+    :root:not([data-theme="light"]) body[data-skin="glass"] .site-nav {
+        box-shadow:
+            inset 0 1px 0 var(--glass-sheen),
+            0 10px 30px -14px rgba(0, 0, 0, 0.60);
+    }
+
+    @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+        :root:not([data-theme="light"]) body[data-skin="glass"] {
+            --glass-bg: rgba(16, 20, 28, 0.92);
+            --glass-bg-strong: rgba(16, 20, 28, 0.97);
+            --glass-bg-inner: rgba(255, 255, 255, 0.07);
+        }
+    }
+}
