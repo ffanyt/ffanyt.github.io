@@ -51,7 +51,10 @@ body[data-skin="glass"] {
 body[data-skin="glass"]::before {
     content: "";
     position: fixed;
-    inset: -14%;
+    top: calc(-14% + var(--field-shift, 0px));
+    right: -14%;
+    bottom: -14%;
+    left: -14%;
     z-index: -2;
     pointer-events: none;
     background:
@@ -220,6 +223,225 @@ body[data-skin="glass"] .awards li {
     body[data-skin="glass"] .footer {
         padding-left: 1.15rem;
         padding-right: 1.15rem;
+    }
+}
+
+/* =========================================================================
+   Motion and light
+   Everything below is decoration: the page is complete without it, and all
+   of it stands still under `prefers-reduced-motion: reduce`.
+   ========================================================================= */
+
+@property --sheen-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+/* ---- Panes catch the cursor like a highlight on glass ------------------ */
+
+body[data-skin="glass"] .section,
+body[data-skin="glass"] .research-item,
+body[data-skin="glass"] .pub-media {
+    position: relative;
+    isolation: isolate;
+}
+
+/* .profile is already sticky, which positions it; only the stacking context
+   is missing. */
+body[data-skin="glass"] .profile {
+    isolation: isolate;
+}
+
+body[data-skin="glass"] .section,
+body[data-skin="glass"] .profile {
+    transition:
+        background-color 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+body[data-skin="glass"] .section::before,
+body[data-skin="glass"] .profile::before,
+body[data-skin="glass"] .research-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    background: radial-gradient(
+        320px circle at var(--mx, 50%) var(--my, 0%),
+        var(--glass-sheen),
+        transparent 68%
+    );
+}
+
+body[data-skin="glass"] .research-item::before {
+    background: radial-gradient(
+        180px circle at var(--mx, 50%) var(--my, 0%),
+        var(--glass-sheen),
+        transparent 70%
+    );
+}
+
+body[data-skin="glass"] .section:hover::before,
+body[data-skin="glass"] .profile:hover::before,
+body[data-skin="glass"] .research-item:hover::before {
+    opacity: 1;
+}
+
+/* ---- A light travelling round the rim --------------------------------- */
+
+body[data-skin="glass"] .section::after,
+body[data-skin="glass"] .research-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background: conic-gradient(
+        from var(--sheen-angle),
+        transparent 0%,
+        var(--glass-sheen) 10%,
+        transparent 24%,
+        transparent 52%,
+        var(--glass-sheen-soft) 62%,
+        transparent 76%
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    mask-composite: exclude;
+}
+
+body[data-skin="glass"] .section:hover::after,
+body[data-skin="glass"] .research-item:hover::after {
+    opacity: 1;
+    animation: glass-rim 6s linear infinite;
+}
+
+@keyframes glass-rim {
+    to { --sheen-angle: 360deg; }
+}
+
+/* ---- Publication rows ------------------------------------------------- */
+
+body[data-skin="glass"] .pub {
+    margin-inline: -0.9rem;
+    padding-inline: 0.9rem;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.35s ease;
+}
+
+body[data-skin="glass"] .pub:hover {
+    background: var(--glass-bg-inner);
+}
+
+body[data-skin="glass"] .pub-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transform: translateX(-130%) skewX(-12deg);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 100%
+    );
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-skin="glass"] .pub:hover .pub-media::after {
+    transform: translateX(130%) skewX(-12deg);
+}
+
+/* ---- Pills answer the pointer ----------------------------------------- */
+
+body[data-skin="glass"] .pub-link,
+body[data-skin="glass"] .profile-links a,
+body[data-skin="glass"] .section-more {
+    transition:
+        transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+body[data-skin="glass"] .pub-link:hover,
+body[data-skin="glass"] .profile-links a:hover {
+    transform: translateY(-2px);
+}
+
+body[data-skin="glass"] .news-item:hover .news-tag {
+    transform: translateY(-1px);
+}
+
+body[data-skin="glass"] .news-tag {
+    transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* ---- The bar settles as the page scrolls ------------------------------ */
+
+body[data-skin="glass"] .site-nav {
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+body[data-skin="glass"].is-scrolled .site-nav {
+    background: var(--glass-bg-strong);
+}
+
+/* ---- Panes arrive as they come into view ------------------------------ */
+
+body[data-skin="glass"] .glass-reveal {
+    opacity: 0;
+    transform: translateY(22px) scale(0.99);
+    transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body[data-skin="glass"] .glass-reveal.is-in {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body[data-skin="glass"] .glass-reveal,
+    body[data-skin="glass"] .glass-reveal.is-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    body[data-skin="glass"] .section:hover::after,
+    body[data-skin="glass"] .research-item:hover::after {
+        animation: none;
+    }
+
+    body[data-skin="glass"] .pub-media::after,
+    body[data-skin="glass"] .pub:hover .pub-media::after {
+        transition: none;
+        transform: translateX(-130%) skewX(-12deg);
+    }
+
+    body[data-skin="glass"] .pub-link:hover,
+    body[data-skin="glass"] .profile-links a:hover,
+    body[data-skin="glass"] .news-item:hover .news-tag,
+    body[data-skin="glass"] .research-item:hover {
+        transform: none;
     }
 }
 
