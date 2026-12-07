@@ -58,8 +58,17 @@
             if (box.width && box.height) {
                 var px = (event.clientX - box.left) / box.width;
                 var py = (event.clientY - box.top) / box.height;
-                pane.style.setProperty("--mx", (px * 100).toFixed(2) + "%");
-                pane.style.setProperty("--my", (py * 100).toFixed(2) + "%");
+                /* In pixels, because the highlight is a fixed-size circle that
+                   the compositor translates rather than a gradient repainted
+                   at a new centre. */
+                pane.style.setProperty(
+                    "--mx",
+                    (event.clientX - box.left).toFixed(1) + "px"
+                );
+                pane.style.setProperty(
+                    "--my",
+                    (event.clientY - box.top).toFixed(1) + "px"
+                );
 
                 if (pane.classList.contains("research-item") && motionIsWanted()) {
                     if (tilted && tilted !== pane) {
@@ -249,6 +258,15 @@
     var nav = document.querySelector(".site-nav");
     var scrollQueued = false;
 
+    /* Measured only when the page can have changed height. Reading
+       scrollHeight forces a layout, and doing that on every scroll frame is
+       how a scroll handler becomes the thing that makes scrolling slow. */
+    var span = 0;
+
+    function measure() {
+        span = root.scrollHeight - window.innerHeight;
+    }
+
     function onScroll() {
         if (scrollQueued) {
             return;
@@ -257,7 +275,6 @@
         frame(function () {
             scrollQueued = false;
             var y = window.pageYOffset || root.scrollTop;
-            var span = root.scrollHeight - window.innerHeight;
 
             body.classList.toggle("is-scrolled", y > 12);
             toTop.classList.toggle("is-shown", y > 600);
@@ -268,16 +285,18 @@
                     span > 0 ? Math.min(1, y / span).toFixed(4) : "0"
                 );
             }
-            if (motionIsWanted()) {
-                body.style.setProperty(
-                    "--field-shift",
-                    (-Math.min(y, 2400) * 0.05).toFixed(1) + "px"
-                );
-            }
         });
     }
 
+    function remeasure() {
+        measure();
+        onScroll();
+    }
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    onScroll();
+    window.addEventListener("resize", remeasure, { passive: true });
+    window.addEventListener("load", remeasure);
+    /* The abstract toggles and the reveal change the page's height. */
+    document.addEventListener("click", remeasure, { passive: true });
+    remeasure();
 })();

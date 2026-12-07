@@ -16,10 +16,12 @@ body[data-skin="glass"] {
     --glass-border-inner: rgba(255, 255, 255, 0.55);
     --glass-sheen: rgba(255, 255, 255, 0.85);
     --glass-sheen-soft: rgba(255, 255, 255, 0.55);
-    --glass-pill: rgba(255, 255, 255, 0.42);
-    --glass-pill-hover: rgba(255, 255, 255, 0.78);
-    --glass-blur: blur(24px) saturate(185%);
-    --glass-blur-nav: blur(28px) saturate(195%);
+    --glass-pill: rgba(255, 255, 255, 0.52);
+    --glass-pill-hover: rgba(255, 255, 255, 0.82);
+    /* A backdrop-filter is re-run every frame the page scrolls, and its cost
+       grows with the radius, so these are kept as small as the look allows. */
+    --glass-blur: blur(14px) saturate(160%);
+    --glass-blur-nav: blur(16px) saturate(170%);
     --glass-shadow:
         0 1px 2px rgba(16, 24, 40, 0.05),
         0 16px 40px -12px rgba(16, 24, 40, 0.18),
@@ -51,24 +53,32 @@ body[data-skin="glass"] {
 body[data-skin="glass"]::before {
     content: "";
     position: fixed;
-    top: calc(-14% + var(--field-shift, 0px));
+    top: -14%;
     right: -14%;
     bottom: -14%;
     left: -14%;
     z-index: -2;
     pointer-events: none;
     background:
-        radial-gradient(60vmin 52vmin at 22% 18%, var(--field-1), transparent 66%),
-        radial-gradient(54vmin 48vmin at 80% 10%, var(--field-2), transparent 64%),
-        radial-gradient(64vmin 56vmin at 70% 72%, var(--field-3), transparent 66%),
-        radial-gradient(50vmin 46vmin at 12% 82%, var(--field-4), transparent 66%);
-    filter: blur(50px);
+        radial-gradient(70vmin 60vmin at 22% 18%, var(--field-1), transparent 74%),
+        radial-gradient(64vmin 56vmin at 80% 10%, var(--field-2), transparent 72%),
+        radial-gradient(74vmin 64vmin at 70% 72%, var(--field-3), transparent 74%),
+        radial-gradient(58vmin 54vmin at 12% 82%, var(--field-4), transparent 74%);
+    /* No `filter: blur()` here, deliberately. Every pane on the page carries a
+       backdrop-filter, and a filtered layer behind them means each of those
+       blurs has to sample a layer that is itself being filtered: that pairing,
+       not either half of it, is what costs the frames. The gradients are given
+       a longer falloff instead, which looks the same and composites once. */
+    will-change: transform;
     animation: glass-drift 48s ease-in-out infinite alternate;
 }
 
+/* Translation only: a scale would make the compositor re-blur this very large
+   layer at a new size on the way through, which is the one thing it cannot
+   afford to do mid-scroll. */
 @keyframes glass-drift {
-    from { transform: translate3d(-2%, -1.5%, 0) scale(1); }
-    to   { transform: translate3d(2.5%, 2%, 0) scale(1.08); }
+    from { transform: translate3d(-2.5%, -2%, 0); }
+    to   { transform: translate3d(3%, 2.5%, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -166,13 +176,10 @@ body[data-skin="glass"] .profile-photo-wrap {
 
 /* ---- Pills, badges and buttons ---------------------------------------- */
 
-body[data-skin="glass"] .pub-link,
-body[data-skin="glass"] .profile-links a,
-body[data-skin="glass"] .badge-publication,
-body[data-skin="glass"] .news-tag {
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-}
+/* The pills carry no backdrop-filter of their own. There are dozens of them,
+   each one would be a separate blur layer for a 6px effect nobody can see,
+   and they already sit on a pane that is blurred underneath them. A little
+   more opacity in --glass-pill reads the same and costs nothing. */
 
 body[data-skin="glass"] .pub-link,
 body[data-skin="glass"] .profile-links a {
@@ -255,6 +262,14 @@ body[data-skin="glass"] .profile {
     isolation: isolate;
 }
 
+/* The highlight below is a circle that travels inside the pane, so the pane
+   has to keep it. */
+body[data-skin="glass"] .section,
+body[data-skin="glass"] .profile,
+body[data-skin="glass"] .research-item {
+    overflow: hidden;
+}
+
 body[data-skin="glass"] .section,
 body[data-skin="glass"] .profile {
     transition:
@@ -263,41 +278,51 @@ body[data-skin="glass"] .profile {
         box-shadow 0.4s ease;
 }
 
+/* A fixed-size circle that is *moved* with a transform, rather than a gradient
+   re-drawn at a new centre on every pointer frame. The painted pixels never
+   change, so the compositor carries it and the pane underneath is never
+   repainted — which also spares its backdrop-filter. */
 body[data-skin="glass"] .section::before,
 body[data-skin="glass"] .profile::before,
 body[data-skin="glass"] .research-item::before {
     content: "";
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     z-index: -1;
-    border-radius: inherit;
+    width: 640px;
+    height: 640px;
+    margin: -320px 0 0 -320px;
+    border-radius: 50%;
     pointer-events: none;
     opacity: 0;
+    transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
     transition: opacity 0.45s ease;
     background: radial-gradient(
-        320px circle at var(--mx, 50%) var(--my, 0%),
+        closest-side circle,
         var(--glass-sheen),
         transparent 68%
     );
 }
 
 body[data-skin="glass"] .research-item::before {
-    background: radial-gradient(
-        180px circle at var(--mx, 50%) var(--my, 0%),
-        var(--glass-sheen),
-        transparent 70%
-    );
+    width: 360px;
+    height: 360px;
+    margin: -180px 0 0 -180px;
 }
 
 body[data-skin="glass"] .section:hover::before,
 body[data-skin="glass"] .profile:hover::before,
 body[data-skin="glass"] .research-item:hover::before {
     opacity: 1;
+    will-change: transform;
 }
 
 /* ---- A light travelling round the rim --------------------------------- */
 
-body[data-skin="glass"] .section::after,
+/* Only on the small cards. A conic gradient driven by a custom property has to
+   be redrawn in full on every frame of the sweep, which is affordable over a
+   card and not over a whole pane. */
 body[data-skin="glass"] .research-item::after {
     content: "";
     position: absolute;
@@ -327,7 +352,6 @@ body[data-skin="glass"] .research-item::after {
     mask-composite: exclude;
 }
 
-body[data-skin="glass"] .section:hover::after,
 body[data-skin="glass"] .research-item:hover::after {
     opacity: 1;
     animation: glass-rim 6s linear infinite;
@@ -433,9 +457,12 @@ body[data-skin="glass"] .reveal-visible {
         transition: none;
     }
 
-    body[data-skin="glass"] .section:hover::after,
     body[data-skin="glass"] .research-item:hover::after {
         animation: none;
+    }
+
+    body[data-skin="glass"]::before {
+        will-change: auto;
     }
 
     body[data-skin="glass"] .pub-media::after,
