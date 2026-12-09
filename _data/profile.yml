@@ -6,7 +6,7 @@ headline: "Ph.D. Student in Computer Science"
 positions:
 - name: Harbin Institute of Technology
   logo: /assets/images/badges/Harbin_Institute_of_Technology.png
-- name: Xiaomi Robotics (Research Intern)
+- name: Xiaomi Robotics · Foundation Model Group (Research Intern)
   logo: /assets/images/badges/xiaomi.svg
 
 email: "fanyutao@stu.hit.edu.cn"
@@ -23,7 +23,7 @@ short_bio_text_justify: false
 short_bio: >-
   <p>
     Hi! I am a Ph.D. student in the School of Computer Science at Harbin Institute of Technology, supervised by <a href="https://scholar.google.com/citations?user=rUOpCEYAAAAJ&hl=zh-CN" target="_blank">Wangmeng Zuo</a> and <a href="https://scholar.google.com/citations?user=sakOO04AAAAJ&hl=zh-CN" target="_blank">Lei Bai</a>.
-    I am currently a research intern at <strong>Xiaomi Robotics</strong> (Top Talent Program).
+    I am currently a research intern in the <strong>Foundation Model Group</strong> at <strong>Xiaomi Robotics</strong> (Top Talent Program).
     Previously, I was a research intern at Xinzhi and at the Shanghai Artificial Intelligence Laboratory, where I had the pleasure of working closely with <a href="https://iranqin.github.io/" target="_blank">Yiran Qin</a> and <a href="https://scholar.google.com/citations?user=zSVLkqAAAAAJ&hl=zh-CN" target="_blank">Zhiheng Xi</a>.
   </p>
   <p>
@@ -66,6 +66,7 @@ education:
 experience:
 - name: Xiaomi Robotics
   logo: /assets/images/badges/xiaomi.svg
+  dept: Foundation Model Group
   position: Research Intern · Top Talent Program
   date: Oct. 2026 - Present
 - name: Xinzhi
