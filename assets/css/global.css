@@ -371,7 +371,9 @@ strong, b {
 
 .profile-position {
     display: flex;
-    align-items: center;
+    /* Top, not centre: an affiliation long enough to wrap would otherwise
+       leave its logo floating beside the middle line. */
+    align-items: flex-start;
     gap: 0.45rem;
     margin-top: 0.3rem;
     color: var(--muted);
@@ -379,6 +381,8 @@ strong, b {
 }
 
 .profile-position img {
+    flex: none;
+    margin-top: 0.08rem;
     width: 20px;
     height: 20px;
     padding: 1px;
