@@ -27,14 +27,16 @@ short_bio: >-
     Previously, I was a research intern at Xinzhi and at the Shanghai Artificial Intelligence Laboratory, where I had the pleasure of working closely with <a href="https://iranqin.github.io/" target="_blank">Yiran Qin</a> and <a href="https://scholar.google.com/citations?user=zSVLkqAAAAAJ&hl=zh-CN" target="_blank">Zhiheng Xi</a>.
   </p>
   <p>
-    My research interests center on <strong>embodied agents</strong>, <strong>LLM agents</strong>, and <strong>multimodal reasoning</strong>. Recently, I focus on embodied agents that perceive, act, and improve themselves in the loop, and on foundation models for contact-rich robotic manipulation.
+    My research interests center on <strong>embodied agents</strong>, <strong>LLM agents</strong>, and <strong>multimodal reasoning</strong>. Recently, I focus on embodied agents that perceive, act, and improve themselves in the loop, and on foundation models for contact-rich robotic manipulation. Alongside these, I build large-scale datasets and benchmarks for multimodal and scientific reasoning.
   </p>
 
-profile_highlights:
-- "Released Xiaomi Mibot-RUA, a self-improving embodied coding agent ranking #1 in the Agent Track of the RoboDojo Leaderboard."
-- "Publications at NeurIPS 2025, ICLR 2025, ICML 2026, ACL 2026 (Oral), and TMLR."
-- "Research spans LLM agents, reinforcement learning, multimodal reasoning, and embodied foundation models."
-- "Building large-scale datasets and benchmarks for multimodal and scientific reasoning."
+# A bulleted box under the About text. Left empty on purpose: everything it
+# used to say, the page already says further down and in more detail — the
+# Mibot-RUA release and the venue list are in News and in Selected
+# Publications, and the research areas are in the paragraph above and in
+# Research Focus. Uncomment to bring the box back.
+# profile_highlights:
+# - "A claim the rest of the page does not already make."
 
 research_areas:
 - title: "Embodied Agents"
