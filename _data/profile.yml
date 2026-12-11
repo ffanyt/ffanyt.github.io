@@ -84,8 +84,13 @@ research_areas:
   - name: "CoEnv"
     venue: "Preprint"
 
-research_loop: >-
-  ...and what the robot collects on the third step becomes the data for the first.
+# A closing line under the three steps. Left empty: the one that was here
+# claimed the robot's own data feeds the first step, and it does not — the
+# datasets behind Perceive (BMMR, RealForm, ambiguous instructions) are not
+# robot-collected. The lead above already states the loop, so nothing is lost.
+# Set this only to a claim the work actually supports.
+# research_loop: >-
+#   ...
 
 
 portrait_url: /assets/images/photos/me_new.jpg?v=2
