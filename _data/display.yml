@@ -1,3 +1,8 @@
+# Visual skin for the whole site. "glass" loads assets/css/glass.css and
+# assets/js/glass.js on top of the plain theme; clearing this line (or setting
+# anything else) returns the site to the plain theme, with nothing else to undo.
+skin: glass
+
 homepage:
   show_experience: true
   show_news: true

@@ -109,7 +109,8 @@ body[data-skin="glass"] .footer {
 /* ---- Panes ------------------------------------------------------------- */
 
 body[data-skin="glass"] .section,
-body[data-skin="glass"] .profile {
+body[data-skin="glass"] .profile,
+body[data-skin="glass"] .pub-year {
     padding: 1.75rem 1.85rem;
     border: 1px solid var(--glass-border);
     border-radius: var(--radius);
@@ -119,8 +120,18 @@ body[data-skin="glass"] .profile {
     box-shadow: var(--glass-shadow);
 }
 
-body[data-skin="glass"] .section {
+body[data-skin="glass"] .section,
+body[data-skin="glass"] .pub-year {
     margin-bottom: 1.35rem;
+}
+
+/* The publications page groups by year instead of by section. */
+body[data-skin="glass"] .pub-year-title {
+    border-bottom-color: var(--line-strong);
+}
+
+body[data-skin="glass"] .page-header {
+    padding-bottom: 1.75rem;
 }
 
 body[data-skin="glass"] .home-main > .section:first-child {
@@ -229,6 +240,7 @@ body[data-skin="glass"] .awards li {
 @media (max-width: 575.98px) {
     body[data-skin="glass"] .section,
     body[data-skin="glass"] .profile,
+    body[data-skin="glass"] .pub-year,
     body[data-skin="glass"] .footer {
         padding-left: 1.15rem;
         padding-right: 1.15rem;
@@ -250,6 +262,7 @@ body[data-skin="glass"] .awards li {
 /* ---- Panes catch the cursor like a highlight on glass ------------------ */
 
 body[data-skin="glass"] .section,
+body[data-skin="glass"] .pub-year,
 body[data-skin="glass"] .research-item,
 body[data-skin="glass"] .pub-media {
     position: relative;
@@ -266,12 +279,14 @@ body[data-skin="glass"] .profile {
    has to keep it. */
 body[data-skin="glass"] .section,
 body[data-skin="glass"] .profile,
+body[data-skin="glass"] .pub-year,
 body[data-skin="glass"] .research-item {
     overflow: hidden;
 }
 
 body[data-skin="glass"] .section,
-body[data-skin="glass"] .profile {
+body[data-skin="glass"] .profile,
+body[data-skin="glass"] .pub-year {
     transition:
         background-color 0.4s ease,
         border-color 0.4s ease,
@@ -284,6 +299,7 @@ body[data-skin="glass"] .profile {
    repainted — which also spares its backdrop-filter. */
 body[data-skin="glass"] .section::before,
 body[data-skin="glass"] .profile::before,
+body[data-skin="glass"] .pub-year::before,
 body[data-skin="glass"] .research-item::before {
     content: "";
     position: absolute;
@@ -313,6 +329,7 @@ body[data-skin="glass"] .research-item::before {
 
 body[data-skin="glass"] .section:hover::before,
 body[data-skin="glass"] .profile:hover::before,
+body[data-skin="glass"] .pub-year:hover::before,
 body[data-skin="glass"] .research-item:hover::before {
     opacity: 1;
     will-change: transform;

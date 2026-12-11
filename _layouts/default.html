@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+{%- comment -%}
+  The site's skin, from _data/display.yml. A page may override it in its front
+  matter, including with `skin: none` to opt out of the skin entirely.
+{%- endcomment -%}
+{%- assign skin = site.data.display.skin -%}
+{%- if page.skin -%}{%- assign skin = page.skin -%}{%- endif -%}
+{%- if skin == 'none' -%}{%- assign skin = false -%}{%- endif -%}
 <html lang="en">
 <!-- Template: https://github.com/luost26/academic-homepage -->
 <head>
@@ -33,9 +40,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,650;8..60,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
     <link rel="stylesheet" href="{{ '/assets/css/global.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    {% if page.glass %}<link rel="stylesheet" href="{{ '/assets/css/glass.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+    {% if skin == 'glass' %}<link rel="stylesheet" href="{{ '/assets/css/glass.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
-<body {{ page.body_attr }}>
+<body{% if skin %} data-skin="{{ skin }}"{% endif %} {{ page.body_attr }}>
     {% include navbar.html %}
     <main class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
         {{content}}
@@ -62,6 +69,6 @@
     <script src="{{ '/assets/js/common.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script src="{{ '/assets/js/semantic_scholar_citation_count.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-    {% if page.glass %}<script src="{{ '/assets/js/glass.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+    {% if skin == 'glass' %}<script src="{{ '/assets/js/glass.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 </body>
 </html>
