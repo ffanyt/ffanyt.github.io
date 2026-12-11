@@ -552,13 +552,94 @@ strong, b {
 
 /* ---- Research focus ---- */
 
+.research-lead {
+    max-width: 64ch;
+    margin: -0.95rem 0 1.4rem;
+    color: var(--muted);
+    font-size: 0.97rem;
+    line-height: 1.6;
+}
+
+/* Three steps of one argument, so the columns are fixed at three: reflowing
+   them to two would put step 03 under step 01 and break the reading order. */
 .research-grid {
+    --research-gap: 1rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--research-gap);
+}
+
+.research-stage {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.stage-head {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.6rem;
+    padding-left: 0.15rem;
+}
+
+.stage-dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.stage-no {
+    flex: none;
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+
+.stage-verb {
+    flex: none;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Runs from the end of one label to the next step's dot: the negative margin
+   is what carries it across the grid gap. */
+.stage-line {
+    flex: 1 1 auto;
+    min-width: 0.6rem;
+    height: 1px;
+    margin-right: calc(-1 * var(--research-gap));
+    background: linear-gradient(90deg, var(--line-strong), var(--line));
+}
+
+.research-stage:last-child .stage-line {
+    display: none;
+}
+
+.research-loop {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 1.15rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.research-loop i {
+    color: var(--accent);
+    font-size: 0.82rem;
 }
 
 .research-item {
+    flex: 1 1 auto;
     padding: 1.3rem 1.3rem 1.2rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -595,6 +676,23 @@ strong, b {
     color: var(--muted);
     font-size: 0.92rem;
     line-height: 1.55;
+}
+
+/* Narrow enough that three columns would squeeze each step into a sliver:
+   the steps stack, and the rail between them goes with them. */
+@media (max-width: 767.98px) {
+    .research-grid {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+    }
+
+    .stage-line {
+        display: none;
+    }
+
+    .research-stage + .research-stage .stage-head {
+        margin-top: 0.35rem;
+    }
 }
 
 /* ---- News ---- */

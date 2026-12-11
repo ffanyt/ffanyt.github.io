@@ -38,16 +38,30 @@ short_bio: >-
 # profile_highlights:
 # - "A claim the rest of the page does not already make."
 
+# Research Focus is one loop told in three steps, so the order of the entries
+# is the argument: a model has to read the world before it can act in it, and
+# what happens when it acts is what teaches it next. Entries are not
+# interchangeable, and a fourth would have to earn its place in that sequence.
+research_lead: >-
+  These are not three topics but three steps of one loop. A model has to read the world before it
+  can act in it, and what happens when it acts is what teaches it to read better.
+
 research_areas:
-- title: "Embodied Agents"
-  icon: "fas fa-hand"
-  text: "Agents that perceive, write code to act, and improve themselves in the loop through exploration and curated experience, together with foundation models for contact-rich manipulation."
-- title: "LLM Agents"
-  icon: "fas fa-robot"
-  text: "Training and evaluating agentic systems that search, plan, collaborate, and adapt across dynamic environments."
-- title: "Multimodal Reasoning"
+- stage: "Perceive"
+  title: "Multimodal Reasoning"
   icon: "fas fa-eye"
-  text: "Improving how vision-language models understand ambiguous instructions, typography, and visual context."
+  text: "The same figure can arrive as a clean image, a photograph or a printed page, and instructions are rarely unambiguous. I measure where vision-language models lose ground, and build the data that closes the gap."
+- stage: "Decide"
+  title: "LLM Agents"
+  icon: "fas fa-robot"
+  text: "Reading the world is worth little until something acts on it. I train and evaluate agents that search, plan, collaborate, and hold their reasoning together across long, changing tasks."
+- stage: "Act"
+  title: "Embodied Agents"
+  icon: "fas fa-hand"
+  text: "On a real robot the loop has to close: write code to act, watch what happened, come back better — with foundation models for contact-rich manipulation underneath."
+
+research_loop: >-
+  ...and what the robot collects on the third step becomes the data for the first.
 
 
 portrait_url: /assets/images/photos/me_new.jpg?v=2
