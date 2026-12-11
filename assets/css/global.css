@@ -312,9 +312,24 @@ strong, b {
 }
 
 .profile {
+    /* Declared as a variable so the stylesheets stay the one source of this
+       number and common.js can read it back. */
+    --sticky-top: 96px;
     position: sticky;
-    top: 96px;
+    top: var(--sticky-top);
     padding-right: 1.25rem;
+}
+
+/* A sidebar taller than the window can never show its own foot while it is
+   pinned by the head: whatever falls below the fold — here the last of the
+   links — stays there for the whole page. On a window too short to hold the
+   card, it simply scrolls with the page, so every link is reachable.
+   common.js improves on this where it can, pinning the card by its foot
+   instead; this is what the page does without it. */
+@media (min-width: 992px) and (max-height: 900px) {
+    .profile {
+        position: static;
+    }
 }
 
 .profile-photo-wrap {

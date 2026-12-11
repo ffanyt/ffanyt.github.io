@@ -56,6 +56,46 @@ $(function () {
         });
     });
 
+    // A sidebar taller than the window, pinned by its head, hides its own foot
+    // for the whole page: the last links below the fold are never reachable.
+    // Pin it by the foot instead, so it travels up with the page until the last
+    // link is in view and holds there. CSS leaves such a card unpinned, which
+    // is what happens if this never runs.
+    var profile = document.querySelector('.profile');
+    if (profile && window.matchMedia) {
+        var canPin = window.matchMedia('(min-width: 992px)');
+        var GAP = 20;
+
+        var fitProfile = function () {
+            profile.style.removeProperty('position');
+            profile.style.removeProperty('top');
+            if (!canPin.matches) {
+                return;
+            }
+            // The head offset the stylesheet asked for, so the two never drift.
+            var head = parseFloat(
+                getComputedStyle(profile).getPropertyValue('--sticky-top')
+            );
+            if (isNaN(head)) {
+                head = 96;
+            }
+            var height = profile.offsetHeight;
+            profile.style.position = 'sticky';
+            profile.style.top = height + head + GAP <= window.innerHeight
+                ? head + 'px'
+                // Negative: the card settles with its head above the window and
+                // its foot just inside it.
+                : (window.innerHeight - height - GAP) + 'px';
+        };
+
+        fitProfile();
+        window.addEventListener('load', fitProfile);
+        window.addEventListener('resize', fitProfile);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fitProfile);
+        }
+    }
+
     // Scroll reveal: fade sections and papers in as they enter the viewport
     if (!reducedMotion && 'IntersectionObserver' in window) {
         var revealEls = document.querySelectorAll('.section, .pub-year, .pub');

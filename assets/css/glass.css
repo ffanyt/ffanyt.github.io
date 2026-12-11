@@ -143,7 +143,7 @@ body[data-skin="glass"] .home-main > .section:last-child {
 }
 
 body[data-skin="glass"] .profile {
-    top: 84px;
+    --sticky-top: 84px;
     /* Narrower than the other panes so the email address still fits on one
        line in the sidebar. */
     padding: 1.6rem 1.25rem 1.75rem;
