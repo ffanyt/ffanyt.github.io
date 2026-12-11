@@ -639,6 +639,8 @@ strong, b {
 }
 
 .research-item {
+    display: flex;
+    flex-direction: column;
     flex: 1 1 auto;
     padding: 1.3rem 1.3rem 1.2rem;
     border: 1px solid var(--line);
@@ -676,6 +678,45 @@ strong, b {
     color: var(--muted);
     font-size: 0.92rem;
     line-height: 1.55;
+}
+
+.research-item p:not(:last-child) {
+    margin-bottom: 0.95rem;
+}
+
+/* `margin-top: auto` is what matters here: it drops the works to the foot of
+   the card, so the three lists line up across the row however long each
+   card's prose runs. */
+.research-works {
+    margin: auto 0 0;
+    padding: 0.85rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+}
+
+.research-works li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    line-height: 1.5;
+}
+
+.research-works li + li {
+    margin-top: 0.15rem;
+}
+
+.work-name {
+    color: var(--ink-2);
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+.work-venue {
+    flex: none;
+    color: var(--muted);
+    font-size: 0.73rem;
+    letter-spacing: 0.01em;
 }
 
 /* Narrow enough that three columns would squeeze each step into a sliver:

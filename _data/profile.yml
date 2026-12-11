@@ -46,19 +46,43 @@ research_lead: >-
   These are not three topics but three steps of one loop. A model has to read the world before it
   can act in it, and what happens when it acts is what teaches it to read better.
 
+# `text` states the step; the named works are what back it. Keep the text at
+# the level of the area and let the papers carry the specifics, or the card
+# ends up describing one result as though it were a research direction.
 research_areas:
 - stage: "Perceive"
   title: "Multimodal Reasoning"
   icon: "fas fa-eye"
-  text: "The same figure can arrive as a clean image, a photograph or a printed page, and instructions are rarely unambiguous. I measure where vision-language models lose ground, and build the data that closes the gap."
+  text: "What reaches a model is rarely as clean as what it was trained on, and instructions are rarely unambiguous. I study where multimodal reasoning gives way, and build the data and benchmarks that make the gap measurable."
+  works:
+  - name: "Visual-O1"
+    venue: "ICLR 2025"
+  - name: "BMMR"
+    venue: "NeurIPS 2025"
+  - name: "Lost in Reality"
+    venue: "Preprint"
 - stage: "Decide"
   title: "LLM Agents"
   icon: "fas fa-robot"
   text: "Reading the world is worth little until something acts on it. I train and evaluate agents that search, plan, collaborate, and hold their reasoning together across long, changing tasks."
+  works:
+  - name: "LatticeMind"
+    venue: "EMNLP 2026"
+  - name: "SciAgentGym"
+    venue: "ICML 2026"
+  - name: "Agentic RL Survey"
+    venue: "TMLR"
 - stage: "Act"
   title: "Embodied Agents"
   icon: "fas fa-hand"
-  text: "On a real robot the loop has to close: write code to act, watch what happened, come back better — with foundation models for contact-rich manipulation underneath."
+  text: "On a real robot the loop has to close: act, watch what happened, come back better. Agents that improve from their own experience, over foundation models for contact-rich manipulation."
+  works:
+  - name: "Mibot-RUA"
+    venue: "Open Source"
+  - name: "N₀-VTLA"
+    venue: "Tech Report"
+  - name: "CoEnv"
+    venue: "Preprint"
 
 research_loop: >-
   ...and what the robot collects on the third step becomes the data for the first.
