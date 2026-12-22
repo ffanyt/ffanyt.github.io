@@ -22,7 +22,7 @@ wechat_qrcode: /assets/images/etc/wechat.jpg
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    Hi! I am a Ph.D. student in the School of Computer Science at Harbin Institute of Technology, supervised by <a href="https://scholar.google.com/citations?user=rUOpCEYAAAAJ&hl=zh-CN" target="_blank">Wangmeng Zuo</a> and <a href="https://scholar.google.com/citations?user=sakOO04AAAAJ&hl=zh-CN" target="_blank">Lei Bai</a>.
+    Hi! I am a Ph.D. student in the School of Computer Science at Harbin Institute of Technology, supervised by <a href="https://scholar.google.com/citations?user=rUOpCEYAAAAJ&hl=zh-CN" target="_blank">Wangmeng Zuo</a>.
     I am currently a research intern in the <strong>Foundation Model Group</strong> at <strong>Xiaomi Robotics</strong> (Top Talent Program).
     Previously, I was a research intern at Xinzhi and at the Shanghai Artificial Intelligence Laboratory, where I had the pleasure of working closely with <a href="https://iranqin.github.io/" target="_blank">Yiran Qin</a> and <a href="https://scholar.google.com/citations?user=zSVLkqAAAAAJ&hl=zh-CN" target="_blank">Zhiheng Xi</a>.
   </p>
@@ -98,10 +98,10 @@ portrait_url: /assets/images/photos/me_new.jpg?v=2
 #   Photo by Manja Vitolic on Unsplash (this caption is optional, comment it out to disable).
 
 education:
-- name: Harbin Institute of Technology & AI Lab
+- name: Harbin Institute of Technology
   logo: /assets/images/badges/Harbin_Institute_of_Technology.png
   position: >-
-    Ph.D. Student, advised by Prof. Wangmeng Zuo and Prof. Lei Bai
+    Ph.D. Student, advised by Prof. Wangmeng Zuo
   date: Sep. 2025 - present
 - name: Harbin Institute of Technology
   logo: /assets/images/badges/Harbin_Institute_of_Technology.png
