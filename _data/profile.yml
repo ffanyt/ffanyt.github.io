@@ -27,7 +27,7 @@ short_bio: >-
     Previously, I was a research intern at Xinzhi and at the Shanghai Artificial Intelligence Laboratory, where I had the pleasure of working closely with <a href="https://iranqin.github.io/" target="_blank">Yiran Qin</a> and <a href="https://scholar.google.com/citations?user=zSVLkqAAAAAJ&hl=zh-CN" target="_blank">Zhiheng Xi</a>.
   </p>
   <p>
-    My research interests center on <strong>embodied agents</strong>, <strong>LLM agents</strong>, and <strong>multimodal reasoning</strong>. Recently, I focus on embodied agents that perceive, act, and improve themselves in the loop, and on foundation models for contact-rich robotic manipulation. Alongside these, I build large-scale datasets and benchmarks for multimodal and scientific reasoning.
+    My research interests center on <strong>embodied agents</strong>, <strong>LLM agents</strong>, and <strong>multimodal reasoning</strong>. Recently, I focus on embodied agents that perceive, act, and improve themselves in the loop, and on foundation models for contact-rich robotic manipulation.
   </p>
 
 # A bulleted box under the About text. Left empty on purpose: everything it
