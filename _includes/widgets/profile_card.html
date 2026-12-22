@@ -22,7 +22,10 @@
         {% for position in profile.positions %}
         <div class="profile-position">
             {% if position.logo %}<img src="{{ position.logo | relative_url }}" alt="">{% endif %}
-            <span>{{ position.name }}</span>
+            <span class="profile-position-body">
+                <span>{{ position.name }}</span>
+                {% if position.tag %}<span class="position-tag"><i class="fas fa-star" aria-hidden="true"></i>{{ position.tag }}</span>{% endif %}
+            </span>
         </div>
         {% endfor %}
     </div>

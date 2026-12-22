@@ -406,6 +406,31 @@ strong, b {
     object-fit: contain;
 }
 
+/* Name and tag stacked, so an affiliation that wraps to three lines still
+   keeps its tag aligned with the text, not with the logo. */
+.profile-position-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.position-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
 .profile-links {
     display: flex;
     flex-direction: column;
