@@ -24,11 +24,11 @@ short_bio_text_justify: false
 short_bio: >-
   <p>
     Hi! I am a Ph.D. student in the School of Computer Science at Harbin Institute of Technology, supervised by <a href="https://scholar.google.com/citations?user=rUOpCEYAAAAJ&hl=zh-CN" target="_blank">Wangmeng Zuo</a>.
-    I am currently a research intern in the <strong>Foundation Model Group</strong> at <strong>Xiaomi Robotics</strong> (Top Talent Program).
+    I am currently a research intern in the <strong>Foundation Model Group</strong> at <strong>Xiaomi Robotics</strong>.
     Previously, I was a research intern at Xinzhi and at the Shanghai Artificial Intelligence Laboratory, where I had the pleasure of working closely with <a href="https://iranqin.github.io/" target="_blank">Yiran Qin</a> and <a href="https://scholar.google.com/citations?user=zSVLkqAAAAAJ&hl=zh-CN" target="_blank">Zhiheng Xi</a>.
   </p>
   <p>
-    My research interests center on <strong>embodied agents</strong>, <strong>LLM agents</strong>, and <strong>multimodal reasoning</strong>. Recently, I focus on <strong>embodied agents</strong>, <strong>recursive self-improvement (RSI)</strong>, and <strong>foundation models</strong> for contact-rich robotic manipulation.
+    My research interests center on <strong>embodied agents</strong>, <strong>LLM agents</strong>, and <strong>multimodal reasoning</strong> — in particular, <strong>recursive self-improvement (RSI)</strong> and <strong>foundation models</strong> for contact-rich robotic manipulation.
   </p>
 
 # A bulleted box under the About text. Left empty on purpose: everything it
@@ -76,7 +76,7 @@ research_areas:
 - stage: "Act"
   title: "Embodied Agents"
   icon: "fas fa-hand"
-  text: "On a real robot the loop has to close: act, watch what happened, come back better. Agents that improve from their own experience, over foundation models for contact-rich manipulation."
+  text: "On a real robot the loop has to close: act, watch what happened, come back better. Agents that improve from their own experience, built on foundation models for contact-rich manipulation."
   works:
   - name: "Mibot-RUA"
     venue: "Open Source"
